@@ -268,7 +268,7 @@
       valores + '\n' +
       'Código: ' + b.id + '\n' +
       'Segue o comprovante do Pix 👇';
-    return 'https://wa.me/' + (b.whatsappBarbeiro || '') + '?text=' + encodeURIComponent(msg);
+    return 'https://wa.me/' + ((dados && dados.whatsapp) || b.whatsappBarbeiro || '') + '?text=' + encodeURIComponent(msg);
   }
 
   // Mensagem pronta pra pedir cancelamento ao barbeiro (depois do "Já paguei" o sinal está com ele)
@@ -278,7 +278,7 @@
       'Nome: ' + b.nome + '\n' +
       'Dia: ' + i.num + '/12 (' + i.longo + ') às ' + b.horario + ' | Serviço: ' + b.servico + '\n' +
       'Código: ' + b.id;
-    return 'https://wa.me/' + (b.whatsappBarbeiro || '') + '?text=' + encodeURIComponent(msg);
+    return 'https://wa.me/' + ((dados && dados.whatsapp) || b.whatsappBarbeiro || '') + '?text=' + encodeURIComponent(msg);
   }
   function blocoCancelarPago() {
     return '<div class="cancel-box"><b>Precisa cancelar?</b>' +
