@@ -2,134 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agenda Nobre Barber</title>
-<meta name="description" content="Agende seu corte de fim de ano na Nobre Barber. Escolha o dia e o horário e pague o sinal no Pix.">
-<meta name="theme-color" content="#0c0806">
-<meta property="og:title" content="Agenda de fim de ano · Nobre Barber">
-<meta property="og:description" content="22, 23, 29 e 30 de dezembro. Escolhe o horário e garante tua cadeira.">
-<meta property="og:image" content="logo.webp">
-<link rel="icon" href="logo.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Oswald:wght@400;500;700&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nobre Barber</title>
+<meta http-equiv="refresh" content="0; url=https://nobrebarber.github.io/">
+<link rel="canonical" href="https://nobrebarber.github.io/">
 </head>
-<body>
-
-<!-- ============ TELA 1: AGENDA ============ -->
-<div id="view-agenda">
-<header class="hero">
-  <div class="pole l" aria-hidden="true"></div><div class="pole" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="logo load">
-      <img id="logoImg" src="logo.webp" alt="Nobre Barber">
-      <span class="spark" style="top:4%;left:-6%">✦</span><span class="spark" style="top:70%;right:-8%;animation-delay:1s">✦</span><span class="spark" style="top:-4%;right:10%;font-size:10px;animation-delay:1.8s">✦</span><span class="spark" style="bottom:-2%;left:12%;font-size:9px;animation-delay:.6s">✦</span>
-    </div>
-    <div class="slogan load" style="--i:1">Estilo é atitude</div>
-    <h1 class="load" style="--i:2">Agenda de<span>fim de ano</span></h1>
-    <p class="load" style="--i:3">Escolhe o dia e o horário, paga o sinal no Pix e pronto: tua cadeira está garantida.</p>
-    <div class="chips load" style="--i:4"><span class="chip">22, 23, 29 e 30 de dezembro</span><span class="chip">Das 06:30 às 23:10</span><span class="chip">Sinal de R$ 10 no Pix</span></div>
-    <div class="active-bar load" id="activeBar" hidden><div><b id="activeTxt">Você tem um horário segurado</b><small id="activeSub"></small></div><button type="button" id="activeGo">Ver</button></div>
-    <div class="notice" id="setupNotice" hidden><b>Site ainda não ligado na planilha.</b> Falta colar a URL do App da Web em <code>API_URL</code>, no <code>config.js</code>.</div>
-  </div>
-</header>
-
-<main class="wrap" id="main">
-  <div class="loading" id="loading"><span class="spin"></span>Carregando horários…</div>
-  <div class="planb" id="planB" hidden>
-    <p><b>O sistema está lento agora.</b> Se preferir, agenda direto com o barbeiro pelo WhatsApp:</p>
-    <a class="btn wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Agendar pelo WhatsApp</a>
-  </div>
-
-  <div id="content" hidden>
-    <section class="step">
-      <div class="step-h"><span class="n">1</span><h2>Dia</h2></div>
-      <div class="days" id="days" role="group" aria-label="Dias disponíveis"></div>
-    </section>
-
-    <section class="step">
-      <div class="step-h"><span class="n">2</span><h2>Serviço</h2></div>
-      <div class="services" id="services" role="group" aria-label="Serviços"></div>
-    </section>
-
-    <section class="step">
-      <div class="step-h"><span class="n">3</span><h2>Horário</h2><span class="aside" id="duracao">40 min cada</span></div>
-      <div class="legend"><span><i class="l-free"></i>Livre</span><span><i class="l-pend"></i>Alguém reservando</span><span><i class="l-busy"></i>Ocupado</span></div>
-      <div id="slots"></div>
-    </section>
-
-    <section class="step">
-      <div class="step-h"><span class="n">4</span><h2>Seus dados</h2></div>
-      <div class="field">
-        <label for="nome">Como o barbeiro te chama?</label>
-        <input id="nome" type="text" autocomplete="name" placeholder="Ex: Lucas Silva" maxlength="40">
-      </div>
-      <div class="field">
-        <label for="whats">Seu WhatsApp</label>
-        <input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 99999-9999" maxlength="16">
-        <small>Só pro barbeiro falar contigo se precisar.</small>
-      </div>
-    </section>
-  </div>
-</main>
-
-<footer class="wrap">
-  <img class="flogo" src="logo.webp" alt="" aria-hidden="true">
-  <span class="sig">✦ Estilo é atitude ✦</span>
-  R. Peru, 1706 · Parangaba · Fortaleza
-</footer>
-
-<div class="cta" id="cta" aria-live="polite">
-  <div class="sum"><span id="sumL"></span><b id="sumR"></b></div>
-  <button class="btn gold" id="reserve" type="button" disabled>Reservar e pagar sinal</button>
-  <a class="btn wa" id="ctaPlanB" href="#" target="_blank" rel="noopener" hidden style="margin-top:.5rem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Agendar pelo WhatsApp</a>
-</div>
-</div>
-
-<!-- ============ TELA 2: PIX / TICKET ============ -->
-<div id="view-pix" hidden>
-  <div class="wrap pix">
-    <button class="back" type="button" id="back">‹ Voltar pra agenda</button>
-    <div class="ticket">
-      <div class="t-top" id="tTop">
-        <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fgc" id="ringFg" cx="50" cy="50" r="44"/></svg><span class="tm" id="tm">20:00</span></div>
-        <div><h2>Horário segurado pra você</h2><p>Paga o sinal no Pix e toca em <b>"Já paguei"</b> antes do tempo acabar.</p></div>
-      </div>
-      <div class="perf"></div>
-      <div class="t-body">
-        <dl class="info" id="info"></dl>
-        <div id="payArea">
-          <div class="money" id="money"></div>
-          <div class="qrbox" style="margin-top:1rem"><div class="qrscan" aria-hidden="true"></div><div id="qr" aria-label="QR Code Pix do sinal" role="img"></div><span class="pixl"><i></i>Pague com Pix</span><small>Abre o app do banco, vai em Pix › Ler QR Code</small><div class="recebedor">Antes de pagar, confira se aparece:<b>Yasmin dos Santos Araújo Feitosa</b><span>Mercado Pago</span></div></div>
-          <div class="copy" style="margin-top:.8rem"><code id="pixCode"></code><button type="button" id="copyBtn">Copiar</button></div>
-          <div class="alert" style="margin-top:1rem" id="payAlert">
-            Depois de pagar, toque em <b>"Já paguei"</b> e mande o comprovante.<br>Se não tocar, seu horário é liberado em
-            <span class="big" id="alertTime">20 min</span>
-          </div>
-          <div class="actions">
-            <a class="btn wa" id="paidBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>Já paguei<small>Abre o WhatsApp pra mandar o comprovante</small></span></a>
-            <div class="warn">
-              <p><b>O resto você paga na hora.</b> O sinal já é descontado do valor do serviço.</p>
-              <p><b>Faltou? O sinal não é devolvido.</b> Se precisar remarcar, avisa no WhatsApp antes.</p>
-            </div>
-            <div class="cancel-box">
-              <b>Mudou de ideia?</b>
-              <p>Se ainda não pagou, pode cancelar aqui. O horário volta pra agenda na hora.</p>
-              <button class="btn danger" type="button" id="cancelBtn">Cancelar reserva</button>
-            </div>
-          </div>
-        </div>
-        <div id="stateArea" hidden></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status"><i></i><span id="toastTxt"></span></div>
-
-<!-- Biblioteca pequena que desenha o QR Code -->
-<script src="qrcode.min.js"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<body style="background:#0c0806;color:#fff;font:18px sans-serif;text-align:center;padding:3rem 1rem">
+<p>A agenda mudou de endereço.</p>
+<p><a style="color:#e1a231" href="https://nobrebarber.github.io/">Abrir a agenda nova</a></p>
 </body>
 </html>
