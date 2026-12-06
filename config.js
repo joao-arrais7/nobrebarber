@@ -7,6 +7,6 @@ var NOBRE_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbzaYVrtK6A7s3t9iw1FujQCi6sh5VC12MNHzXptN_UQBhMWnmZj5cGYlLkoxdhkTgz89w/exec',
 
   // Plano B: WhatsApp do barbeiro usado só se a API nem responder
-  // (normalmente o número vem da aba Config da planilha). 55 + DDD + número.
+  // (normalmente o número vem do servidor). 55 + DDD + número.
   WHATSAPP_PLANO_B: '5585986050735',
 };

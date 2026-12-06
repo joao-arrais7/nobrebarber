@@ -1,7 +1,7 @@
 /* ============================================================
  *  NOBRE BARBER · Painel do barbeiro (barbeiro.html)
  *
- *  Entra com o PIN (aba Config > PIN_BARBEIRO). Mostra as reservas
+ *  Entra com o PIN. Mostra as reservas
  *  de cada dia separadas em Manhã / Tarde / Noite, com botões de
  *  Cancelar, WhatsApp do cliente e "Enviar lista do período".
  *  Tudo que tem nome e telefone só vem do servidor com o PIN certo.
@@ -59,7 +59,7 @@
       pin = ''; salvarPin(''); mostrarLogin(r.msg); return true;
     }
     if (r.erro === 'acao_invalida') {
-      mostrarLogin('O servidor ainda está na versão antiga. Publique a nova versão do Code.gs (Implantar › Gerenciar implantações › Nova versão).');
+      mostrarLogin('Painel indisponível no momento. Fala com o administrador.');
       return true;
     }
     toast(r.msg || 'Deu um erro. Tenta de novo.');
